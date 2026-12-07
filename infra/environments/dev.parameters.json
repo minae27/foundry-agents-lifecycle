@@ -9,7 +9,7 @@
                 {
                     "name": "gpt-6.1-sol",
                     "model": "gpt-6.1-sol",
-                    "version": "2026-09-22",
+                    "version": "2026-09-29",
                     "sku": "GlobalStandard",
                     "capacity": 10
                 }
