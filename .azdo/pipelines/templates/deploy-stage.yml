@@ -111,9 +111,9 @@ stages:
                       echo "##vso[task.setvariable variable=PROJECT_ENDPOINT;isOutput=true]${PROJECT_ENDPOINT}"
                       echo "✅ Infrastructure deployed. Project endpoint: ${PROJECT_ENDPOINT}"
 
-                -----------------------------------------------------------
-                Deploy Agent — SDK-based creation/update
-                -----------------------------------------------------------
+                # -----------------------------------------------------------
+                # Deploy Agent — SDK-based creation/update
+                # -----------------------------------------------------------
                 - task: AzureCLI@2
                   displayName: "Deploy Agent"
                   inputs:
