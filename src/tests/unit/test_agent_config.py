@@ -181,7 +181,7 @@ class TestAgentDefinitionLoading:
 
         config = load_agent_config("dev", PROJECT_ROOT)
         assert config.name == "foundry-demo-agent-dev"
-        assert config.model == "gpt-4o-mini"
+        assert config.model == "gpt-6.1-sol"
         assert len(config.instructions) > 0
         assert len(config.tools) > 0
 
@@ -191,7 +191,7 @@ class TestAgentDefinitionLoading:
 
         config = load_agent_config("prod", PROJECT_ROOT)
         assert config.name == "foundry-demo-agent-prod"
-        assert config.model == "gpt-4o"
+        assert config.model == "gpt-6.1-sol"
 
     def test_invalid_environment_raises(self):
         """Should raise FileNotFoundError for invalid environment."""
