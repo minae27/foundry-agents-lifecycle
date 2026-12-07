@@ -1,7 +1,7 @@
 {
     "agent": {
         "name": "foundry-demo-agent-dev",
-        "model": "gpt-4o-mini",
+        "model": "gpt-6.1-sol",
         "instructions_file": "src/agent/prompts/system_prompt.md",
 
         "tools": [
@@ -18,7 +18,7 @@
 
     "evaluation": {
         "enabled": true,
-        "model": "gpt-4o-mini",
+        "model": "gpt-6.1-sol",
         "dataset": "src/tests/integration/eval_dataset.jsonl",
         "thresholds": {
             "groundedness": 3.0,
