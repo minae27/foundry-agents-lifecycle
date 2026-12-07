@@ -7,9 +7,9 @@
         "modelDeployments": {
             "value": [
                 {
-                    "name": "gpt-4o-mini",
-                    "model": "gpt-4o-mini",
-                    "version": "2024-07-18",
+                    "name": "gpt-6.1-sol",
+                    "model": "gpt-6.1-sol",
+                    "version": "2026-09-26",
                     "sku": "GlobalStandard",
                     "capacity": 10
                 }
