@@ -326,7 +326,7 @@ def _run_real_evaluation(endpoint: str, eval_data: list[dict], eval_model: str =
                 continue
             g = groundedness_eval(response=resp["answer"], context=resp["expected"])
             r = relevance_eval(response=resp["answer"], query=resp["question"])
-            c = coherence_eval(response=resp["answer"])
+            c = coherence_eval(response=resp["answer"], query=resp["question"])
             scores["groundedness"].append(g.get("groundedness", 0))
             scores["relevance"].append(r.get("relevance", 0))
             scores["coherence"].append(c.get("coherence", 0))
