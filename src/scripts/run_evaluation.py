@@ -207,7 +207,11 @@ def _score_agent_metrics(
     }} for r in responses]
     run = openai_client.evals.runs.create(
         eval_id=eval_obj.id,
-        data_source={"type": "jsonl", "source": {"type": "file_content", "content": items}},
+        name="agent-cicd-quality-gate-run",
+        data_source={
+            "type": "jsonl",
+            "source": {"type": "file_content", "content": items},
+        },
     )
 
     print(f"  OpenAI Evals run: {run.id}")
@@ -364,7 +368,13 @@ def _run_real_evaluation(
                 scores["relevance"].append(0.0)
                 scores["coherence"].append(0.0)
                 continue
-            g = groundedness_eval(response=resp["answer"], context=resp["expected"])
+            g = groundedness_eval(
+                response=resp["answer"],
+                context=(
+                    f"Question: {resp['question']}\n"
+                    f"Expected answer: {resp['expected']}"
+                ),
+            )
             r = relevance_eval(response=resp["answer"], query=resp["question"])
             c = coherence_eval(response=resp["answer"], query=resp["question"])
             print("  Groundedness case: " + json.dumps({
