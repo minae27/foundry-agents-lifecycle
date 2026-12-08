@@ -128,7 +128,7 @@ def _query_agent_with_tool_loop(
             conversation=conversation.id,
             extra_body=agent_ref,
             input=tool_outputs,
-            previous_response_id=response.id,
+          #  previous_response_id=response.id,
         )
 
     answer = getattr(response, "output_text", "") or ""
