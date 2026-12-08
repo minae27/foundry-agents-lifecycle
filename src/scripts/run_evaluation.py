@@ -294,10 +294,21 @@ def _run_real_evaluation(endpoint: str, eval_data: list[dict], eval_model: str =
             "azure_deployment": eval_model,
         }
         print(f"  Eval model: {eval_model} @ {ai_services_endpoint}")
-        groundedness_eval = GroundednessEvaluator(model_config=model_config, credential=credential)
-        relevance_eval = RelevanceEvaluator(model_config=model_config, credential=credential)
-        coherence_eval = CoherenceEvaluator(model_config=model_config, credential=credential)
-
+        groundedness_eval = GroundednessEvaluator(
+            model_config=model_config,
+            credential=credential,
+            is_reasoning_model=True,
+        )
+        relevance_eval = RelevanceEvaluator(
+            model_config=model_config,
+            credential=credential,
+            is_reasoning_model=True,
+        )
+        coherence_eval = CoherenceEvaluator(
+            model_config=model_config,
+            credential=credential,
+            is_reasoning_model=True,
+        )
         scores: dict[str, list[float]] = {
             "groundedness": [], "relevance": [], "coherence": [],
             "task_adherence": [], "intent_resolution": [], "tool_call_accuracy": [],
